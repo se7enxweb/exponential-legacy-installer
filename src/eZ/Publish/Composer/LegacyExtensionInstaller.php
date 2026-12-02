@@ -9,39 +9,13 @@
 
 namespace eZ\Publish\Composer;
 
-use Composer\Composer;
-use Composer\IO\IOInterface;
-use Composer\Package\PackageInterface;
-
 /**
- * Installer for eZ Publish legacy extensions.
- * Ensures that packages are correctly placed in ezpublish_legacy/extension folder.
+ * Installer for legacy extensions, kept under its original name for code that refers to it.
+ *
+ * It behaves exactly like ExponentialExtensionInstaller: it supports both the
+ * `exponential-extension` and the `ezpublish-legacy-extension` package types and places
+ * them in the legacy extension folder.
  */
-class LegacyExtensionInstaller extends LegacyInstaller
+class LegacyExtensionInstaller extends ExponentialExtensionInstaller
 {
-    public function supports( $packageType )
-    {
-        return $packageType === 'ezpublish-legacy-extension';
-    }
-
-    public function getInstallPath( PackageInterface $package )
-    {
-        $extra = $package->getExtra();
-        if( isset( $extra['ezpublish-legacy-extension-name'] ) )
-        {
-            $extensionName = $extra['ezpublish-legacy-extension-name'];
-        }
-        else
-        {
-            list( $vendor, $extensionName ) = explode( '/', $package->getPrettyName(), 2 );
-        }
-
-        $extensionInstallPath = parent::getInstallPath( $package ) . '/extension/' . $extensionName;
-        if ( $this->io->isVerbose() )
-        {
-            $this->io->write( "eZ Publish legacy extension directory is '$extensionInstallPath'" );
-        }
-
-        return $extensionInstallPath;
-    }
 }

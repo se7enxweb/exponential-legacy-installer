@@ -1,7 +1,7 @@
 {
     "name": "se7enxweb/exponential-legacy-installer",
     "type": "composer-plugin",
-    "description": "Installer for eZ Publish legacy extensions and legacy kernel itself.",
+    "description": "Installer for Exponential (legacy) extensions and the legacy kernel itself.",
     "license": "GPL-2.0",
     "minimum-stability": "dev",
     "authors": [
@@ -15,7 +15,14 @@
         }
     ],
     "autoload": {
-        "psr-0": {"eZ\\Publish\\Composer": "src/"}
+        "psr-0": {
+            "eZ\\Publish\\Composer": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "eZ\\Publish\\Composer\\Tests\\": "tests/"
+        }
     },
     "extra": {
         "class": "eZ\\Publish\\Composer\\InstallerPlugin",
@@ -26,6 +33,10 @@
     "require": {
         "php": "^7.4 || ^8.0 || ^8.1 || ^8.2",
         "composer-plugin-api": "^1.0 || ^2.0"
+    },
+    "require-dev": {
+        "composer/composer": "^2.0",
+        "phpunit/phpunit": "^9.6 || ^10.5 || ^11.5"
     },
     "replace": {
         "ezsystems/ezpublish-legacy-installer": "*",

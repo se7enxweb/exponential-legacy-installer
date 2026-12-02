@@ -7,7 +7,38 @@ when you upgrade to a new release.
 
 ## Installable extensions
 To be able to install a legacy extension, it must be properly exposed to Composer with a valid composer.json file
-(check [Composer documentation](http://getcomposer.org/doc/) for more information), declaring an `ezpublish-legacy-extension` type.
+(check [Composer documentation](http://getcomposer.org/doc/) for more information), declaring the
+`exponential-extension` type.
+
+### Package types: `exponential-extension` and `ezpublish-legacy-extension`
+
+Since 2.2.6 the installer places packages of **both** types in the legacy `extension/` folder:
+
+| Type                         | Status                                            |
+|------------------------------|---------------------------------------------------|
+| `exponential-extension`      | current name, use it for new and updated packages |
+| `ezpublish-legacy-extension` | original name, supported for good                 |
+
+Nothing changes for existing extensions, and extensions of either type install side by side in the same project.
+An extension that declares `exponential-extension` must require `se7enxweb/exponential-legacy-installer: ^2.2.6`:
+an older installer (or `ezsystems/ezpublish-legacy-installer`) does not know the new type, and Composer would put the
+extension in `vendor/` instead.
+
+The extension directory name can be set with `extra.exponential-extension-name`; the original
+`extra.ezpublish-legacy-extension-name` keeps working (the new key wins when both are set).
+
+```json
+{
+    "name": "se7enxweb/exp_example",
+    "type": "exponential-extension",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "se7enxweb/exponential-legacy-installer": "^2.2.6"
+    }
+}
+```
+
+The examples below show the original type; they work unchanged.
 
 Example for SQLIImport:
 
@@ -128,4 +159,11 @@ If this is not the case (like in eZ Publish 5, where it resides in the `ezpublis
         "ezpublish-legacy-dir": "ezpublish_legacy"
     }
 }
+```
+
+## Running the tests
+
+```bash
+composer install
+vendor/bin/phpunit
 ```
